@@ -45,9 +45,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fit{position:relative;width:100%}
 .ph{position:absolute;left:0;top:0;width:1266px;height:585px;transform-origin:0 0;border-radius:36px;background:#fff;border:12px solid #1F1F1F;overflow:hidden;color:#1F1F1F;color-scheme:light}
 </style>
-<header class="top"><h1>MSO: прототип системы заданий</h1><p>Играйте за игрока в телефоне, управляйте миром справа. Ежедневные собираются из XML-конфига.</p></header>
+<header class="top"><h1>MSO: прототип системы заданий</h1><p>Управляйте игроком и временем на панели сверху, играйте в телефоне ниже.</p></header>
 <main class="wrap">
-<section class="stage"><div class="fit" id="fit"><div class="ph" id="ph"></div></div></section>
 <style>
 .box{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
 .box h2{margin:0 0 8px;font-size:16px}
@@ -62,6 +61,24 @@ textarea{width:100%;height:220px;font:12px/1.4 ui-monospace,Menlo,monospace;bord
 .err{color:#B91C1C;font-size:13px;min-height:1em}
 label.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
 label.ck input{width:20px;height:20px}
+
+.wrap{display:flex;flex-direction:column;gap:12px;padding:8px 16px 20px}
+.stage{width:100%;flex:none}
+.side{width:100%;max-width:none;display:block;flex:none}
+.side .box{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 12px}
+.side .box h2{display:none}
+.side .row{margin-top:0!important;gap:4px}
+.side .sb{min-height:34px;padding:0 10px}
+.side .kv#clock{flex-basis:100%}
+.side label.ck{min-height:34px}
+.grp{display:flex;gap:4px;align-items:center}
+.extra{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.extra .dd{flex:1 1 360px}
+.dd summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.dd summary::before{content:"\25B8";transition:transform .15s}
+.dd[open] summary::before{transform:rotate(90deg)}
+.dd[open] summary{margin-bottom:8px}
+.top{padding:10px 16px 0}.top h1{font-size:20px}
 </style>
 <aside class="side">
 <div class="box"><h2>Игрок и время</h2>
@@ -72,13 +89,14 @@ label.ck input{width:20px;height:20px}
 <label class="ck"><input type="checkbox" id="gd">Режим ГД: поля конфига на карточках</label>
 <div class="row"><span class="kv">Начать заново:</span><button class="sb" data-a="reset" data-p="new">Новобранец, 5 ур.</button><button class="sb" data-a="reset" data-p="demo">Демо: все вкладки, 12 ур.</button><button class="sb" data-a="reset" data-p="old">Опытный, 12 ур.</button></div>
 </div>
-<div class="box"><h2>Журнал</h2><ol class="log" id="log" reversed></ol></div>
-<div class="box"><h2>Конфиг ежедневных (XML)</h2>
+</aside>
+<section class="stage"><div class="fit" id="fit"><div class="ph" id="ph"></div></div></section>
+<section class="extra"><details class="box dd"><summary>Журнал событий</summary><ol class="log" id="log" reversed></ol></details>
+<details class="box dd"><summary>Конфиг ежедневных (XML)</summary>
 <textarea id="cfg" spellcheck="false" aria-label="XML-конфиг ежедневных"></textarea>
 <div class="err" id="cerr"></div>
 <div class="row"><button class="sb on" data-a="apply">Применить и выдать заново</button><button class="sb" data-a="copy">Копировать</button><button class="sb" data-a="restore">Вернуть исходный</button></div>
-</div>
-</aside>
+</details></section>
 </main>
 <style>
 .ph *{box-sizing:border-box}
