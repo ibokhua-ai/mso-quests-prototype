@@ -614,7 +614,7 @@ const NBRAW=[
  [K('sniper_rifle',5),WM('adrenaline',2),W(4),K('machine_gun',15),H(6),UL(5),SS(5000)],
  [P(7),K('pistol',10),WM('capture_point',3),UA(),H(8),K('any',40),W(5)],
  [PM('team_battle',5),UL(6),K('assault_rifle',30),H(10),W(6),SS(8000),K('any',60)]];
-const NB={stages:NBRAW.map((st,si)=>st.map(([t,o],i)=>NBQ(t,o,20+si*5,i,si===0&&i===2?{unlock:'shop'}:si===0&&i===1?{hint:'Стрелка ведет прямо к кнопке улучшения'}:{}))),
+const NB={stages:NBRAW.map((st,si)=>st.map(([t,o],i)=>NBQ(t,o,20+si*5,i,si===0&&i===1?{hint:'Стрелка ведет прямо к кнопке улучшения'}:{}))),
  targets:[{v:80,rw:[{r:'soft',n:4500}]},{v:200,rw:[{r:'gold',n:1500}]},{v:400,rw:[{r:'rpk',n:1}],hl:true},{v:650,rw:[{r:'shield',n:100}]},{v:950,rw:[{r:'goggles',n:1}],hl:true},{v:1300,rw:[{r:'gold',n:2500}]},{v:1700,rw:[{r:'cox',n:1}],hl:true}]};
 const EV=[
  {id:'hw',name:'Хэллоуин',cur:'pumpkin',start:0,len:168,lvl:10,targets:[{v:100,rw:[{r:'soft',n:2000}]},{v:200,rw:[{r:'gold',n:100}]},{v:350,rw:[{r:'gold',n:300}],label:'Скин'}],
@@ -731,7 +731,7 @@ function gaugeOf(tab){
   if(tab.startsWith('e:')){const e=EV.find(e=>'e:'+e.id===tab);return {xp:S.ev[e.id].xp,got:S.ev[e.id].got,t:e.targets}}
   return null}
 function gaugeReady(tab){const g=gaugeOf(tab);if(!g)return [];return g.t.map((t,i)=>i).filter(i=>g.xp>=g.t[i].v&&!g.got.includes(i))}
-function claimQuest(x){if(!canClaim(x))return false;x.st.c=true;give(x.rw);if(x.unlock==='shop'){S.nb.bpUnlocked=true;log('Задание новобранца открыло Магазин')}log('Забрана награда: '+x.text);return true}
+function claimQuest(x){if(!canClaim(x))return false;x.st.c=true;give(x.rw);log('Забрана награда: '+x.text);return true}
 function claimGauge(tab,i){const g=gaugeOf(tab);g.got.push(i);give(g.t[i].rw);log('Забран порог градусника '+g.t[i].v)}
 
 /* ---------- текст ---------- */
@@ -838,7 +838,7 @@ function lobby(){
   return frame(hdr('Главное меню',false)+'<div class="lob">'+
     '<button class="tile big" data-a="battle"><b>В бой</b>Настроить матч и сыграть</button>'+
     '<div style="display:grid;grid-template-rows:1fr 1fr;gap:12px"><button class="tile" data-a="quests"><b>Задания</b>'+(nbVisible()?'Новобранец: день '+(nbCurStage()+1)+' · ':'')+g+(tabsWithRewards?'<span class="bdg">'+tabsWithRewards+'</span>':'')+'</button>'+
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button class="tile" data-a="arsenal"><b>Арсенал</b>оружие '+S.items.weapon+' ур., броня '+S.items.armor+' ур.</button>'+(S.nbOn&&!S.nb.bpUnlocked?'<button class="tile" data-a="locked" data-m="Магазин откроет задание новобранца" style="border-style:dashed!important;color:#666"><b>Магазин</b>откроет задание новобранца</button>':'<button class="tile" data-a="shop"><b>Магазин</b>тратить софт и харду</button>')+'</div></div></div>');
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button class="tile" data-a="arsenal"><b>Арсенал</b>оружие '+S.items.weapon+' ур., броня '+S.items.armor+' ур.</button>'+'<button class="tile" data-a="shop"><b>Магазин</b>тратить софт и харду</button>'+'</div></div></div>');
 }
 
 function opt(lbl,key,vals){return '<div class="opt"><span>'+lbl+'</span>'+vals.map(([v,t])=>'<button class="ch'+(ui.bt[key]===v?' on':'')+'" data-a="bt" data-k="'+key+'" data-v="'+v+'">'+t+'</button>').join('')+'</div>'}

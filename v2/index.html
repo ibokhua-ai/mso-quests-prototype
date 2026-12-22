@@ -696,7 +696,7 @@ const NBRAW=[
  [K('sniper_rifle',5),WM('adrenaline',2),W(4),K('machine_gun',15),H(6),UL(5),SS(5000)],
  [P(7),K('pistol',10),WM('capture_point',3),UA(),H(8),K('any',40),W(5)],
  [PM('team_battle',5),UL(6),K('assault_rifle',30),H(10),W(6),SS(8000),K('any',60)]];
-const NB={stages:NBRAW.map((st,si)=>st.map(([t,o],i)=>NBQ(t,o,20+si*5,i,si===0&&i===2?{unlock:'shop'}:si===0&&i===1?{hint:'Стрелка ведет прямо к кнопке улучшения'}:{}))),
+const NB={stages:NBRAW.map((st,si)=>st.map(([t,o],i)=>NBQ(t,o,20+si*5,i,si===0&&i===1?{hint:'Стрелка ведет прямо к кнопке улучшения'}:{}))),
  targets:[{v:80,rw:[{r:'soft',n:4500}]},{v:200,rw:[{r:'gold',n:1500}]},{v:400,rw:[{r:'rpk',n:1}],hl:true},{v:650,rw:[{r:'shield',n:100}]},{v:950,rw:[{r:'goggles',n:1}],hl:true},{v:1300,rw:[{r:'gold',n:2500}]},{v:1700,rw:[{r:'cox',n:1}],hl:true}]};
 const EV=[
  {id:'hw',name:'Хэллоуин',cur:'pumpkin',start:0,len:168,lvl:10,targets:[{v:100,rw:[{r:'soft',n:2000}]},{v:200,rw:[{r:'gold',n:100}]},{v:350,rw:[{r:'gold',n:300}],label:'Скин'}],
@@ -814,7 +814,7 @@ function gaugeOf(tab){
   if(tab.startsWith('e:')){const e=EV.find(e=>'e:'+e.id===tab);return {xp:S.ev[e.id].xp,got:S.ev[e.id].got,t:e.targets}}
   return null}
 function gaugeReady(tab){const g=gaugeOf(tab);if(!g)return [];return g.t.map((t,i)=>i).filter(i=>g.xp>=g.t[i].v&&!g.got.includes(i))}
-function claimQuest(x){if(!canClaim(x))return false;x.st.c=true;give(x.rw);if(x.unlock==='shop'){S.nb.bpUnlocked=true;log('Задание новобранца открыло Магазин')}log('Забрана награда: '+x.text);return true}
+function claimQuest(x){if(!canClaim(x))return false;x.st.c=true;give(x.rw);log('Забрана награда: '+x.text);return true}
 function claimGauge(tab,i){const g=gaugeOf(tab);g.got.push(i);give(g.t[i].rw);log('Забран порог градусника '+g.t[i].v)}
 
 /* ---------- текст ---------- */
@@ -920,7 +920,6 @@ function lobby(){
   const P=(x1,y1,x2,y2)=>'left:'+(x1/25.76)+'%;top:'+(y1/11.88)+'%;width:'+((x2-x1)/25.76)+'%;height:'+((y2-y1)/11.88)+'%';
   const nr='data-a="locked" data-m="В прототипе этой кнопки нет"';
   const tabsWithRewards=tabs().filter(t=>!t.lock).reduce((a,t)=>a+claimable(t.id),0);
-  const shopLocked=S.nbOn&&!S.nb.bpUnlocked;
   const bi=ui.bpsi||0;
   return '<div class="lobx" style="background-image:url('+LOBBY_BG+')">'+
     '<div class="lvc" style="'+P(238,14,308,84)+'">'+S.lvl+'</div>'+
@@ -928,7 +927,7 @@ function lobby(){
     '<div class="bps lbps" '+(bpOpen()?'data-a="quests" data-t="b"':'data-a="locked" data-m="Боевой пропуск доступен с '+BPLVL+' уровня"')+' role="button" aria-label="Боевой пропуск" style="'+P(236,146,668,392)+'"><div class="bpw" style="--bg:url('+BPS[bi].img+')"><img src="'+BPS[bi].img+'" alt="'+BPS[bi].name+'"></div></div>'+
     '<div class="bpdots lbd" style="'+P(236,392,668,410)+'">'+BPS.map((x,k)=>'<i class="'+(k===bi?'on':'')+'"></i>').join('')+'</div>'+
     '<button class="hs" '+nr+' aria-label="Контрабанда" style="'+P(232,436,672,544)+'"></button>'+
-    (shopLocked?'<button class="hs shl" data-a="locked" data-m="Магазин откроет задание новобранца" aria-label="Магазин закрыт" style="'+P(1946,140,2342,228)+'"><span>🔒 Откроет задание новобранца</span></button>':'<button class="hs" data-a="shop" aria-label="Магазин" style="'+P(1946,140,2342,228)+'"></button>')+
+    '<button class="hs" data-a="shop" aria-label="Магазин" style="'+P(1946,140,2342,228)+'"></button>'+
     '<button class="hs" '+nr+' aria-label="Акция" style="'+P(1946,260,2342,598)+'"></button>'+
     '<button class="hs" '+nr+' aria-label="Пригласить" style="'+P(1420,360,1650,610)+'"></button>'+
     '<button class="hs" data-a="battle" aria-label="Случайная игра" style="'+P(1858,888,2342,984)+'"></button>'+
